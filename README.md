@@ -42,15 +42,13 @@ Le modèle statistique repose sur **19 516 évaluations humaines**, recueillies 
 
 <img src="assets/banner.png" alt="magneticAI — les quatre étapes du projet : données humaines, labellisation LLM, modélisation Elastic Net, score applicatif" width="100%">
 
-**Accéder au code** — [Démonstration reproductible en R sur données synthétiques](examples/elastic_net_demo.R) · [Documentation et résultats](examples/README.md).
-
 ---
 
 ## Table des matières
 
 1. [Présentation du projet](#1-présentation-du-projet)
 2. [Problématique scientifique](#2-problématique-scientifique)
-3. [Étude expérimentale — Comparaison des perceptions humaines et des évaluations LLM](#3-étude-expérimentale--comparaison-des-perceptions-humaines-et-des-évaluations-llm)
+3. [Étude expérimentale — Comparaison des perceptions masculines et féminines](#3-étude-expérimentale--comparaison-des-perceptions-masculines-et-féminines)
 4. [Collecte des données et contrôle qualité](#4-collecte-des-données-et-contrôle-qualité)
 5. [Découverte et construction des labels — Feature Engineering](#5-découverte-et-construction-des-labels--feature-engineering)
 6. [Labellisation automatisée par LLM — Prompt Engineering](#6-labellisation-automatisée-par-llm--prompt-engineering)
@@ -69,14 +67,12 @@ Le modèle statistique repose sur **19 516 évaluations humaines**, recueillies 
 
 magneticAI est une application d'analyse et de notation des photographies de profil, développée entre 2023 et 2026. J'y ai occupé le rôle de cofondateur et Chief Data Officer, avec la responsabilité de la méthodologie statistique, du système de labellisation et des prompts LLM.
 
-Séparer la description de la photographie et la décision du score n'est pas une commodité d'implémentation : cette architecture découle directement de l'étude expérimentale présentée en [section 3](#3-étude-expérimentale--comparaison-des-perceptions-humaines-et-des-évaluations-llm).
-
 **Périmètre de ce dépôt.** Ce dépôt documente la conception scientifique et technique du projet. Il ne contient ni le code de production de l'application, ni les données individuelles, ni l'intégralité des coefficients du modèle, ni les documents internes. Le script `examples/elastic_net_demo.R` est une démonstration reproductible écrite pour ce dépôt, à partir de données synthétiques : ce n'est pas le code original de l'application.
 
 ### Structure du dépôt
 
 ```
-magneticAI-Statistical-Model/
+magneticAI-LLM-Statistical-Model/
 ├── README.md
 ├── .gitignore
 ├── assets/
@@ -138,16 +134,11 @@ Ces résultats soulignent l'importance accordée aux photographies et à la pré
 
 ---
 
-## 3. Étude expérimentale — Comparaison des perceptions humaines et des évaluations LLM
+## 3. Étude expérimentale — Comparaison des perceptions masculines et féminines
 
-L'étude a été réalisée en **2025**. Elle constitue un travail de recherche distinct de la collecte d'évaluations utilisée pour entraîner le modèle ([section 4](#4-collecte-des-données-et-contrôle-qualité)) : elle documente l'écart entre la perception des hommes et celle des femmes sur des photographies masculines, et les limites des LLM comme évaluateurs. C'est ce double constat qui a justifié l'approche statistique retenue pour magneticAI — des LLM pour **décrire** les images, des évaluations humaines pour **déterminer** les scores.
+L'étude a été réalisée en **2025**, notamment dans le cadre d'une démarche de levée de fonds auprès d'investisseurs américains. L'objectif était de démontrer l'existence du problème auquel magneticAI souhaitait répondre, en étudiant les écarts entre ce que les hommes pensent être attractif sur leurs photographies et les préférences exprimées par les femmes.
 
-### Objectifs de l'étude
-
-1. Déterminer si les hommes comprennent correctement ce que les femmes trouvent attractif sur les photographies masculines.
-2. Étudier les différences de préférences selon l'âge et la région géographique des participantes.
-3. Évaluer la perception qu'ont les femmes de la capacité des hommes à sélectionner leurs photographies.
-4. Déterminer si les LLM peuvent reproduire fidèlement les évaluations humaines.
+Cette étude constitue un travail de recherche distinct de la collecte d'évaluations utilisée ultérieurement pour entraîner le modèle statistique ([section 4](#4-collecte-des-données-et-contrôle-qualité)).
 
 ### Protocole expérimental
 
@@ -161,17 +152,12 @@ L'étude a été réalisée en **2025**. Elle constitue un travail de recherche 
 | Âge médian des femmes | 27 ans |
 | Nombre final de photographies | 22 |
 | Échelle de notation | 1 à 10 |
-| LLM comparés | ChatGPT-4 et Grok-3 |
 
-Les 22 photographies représentaient **le même individu** dans différentes situations. Le protocole comportait initialement 19 photographies ; trois ont été ajoutées au cours de l'étude, de sorte que les participants ont évalué **jusqu'à 22 photographies** — ce qui explique l'absence de certaines évaluations chez les premiers participants.
-
-Les deux groupes ne suivaient pas la même consigne. Les **femmes** évaluaient l'attractivité perçue des photographies. Les **hommes** estimaient la manière dont ces mêmes photographies seraient évaluées par les femmes, et non ce qu'ils appréciaient personnellement. Les femmes ont en outre répondu à quelques questions de profil — lieu de résidence, origine des parents, âge, signe astrologique, type de personnalité en relation — destinées à repérer d'éventuels facteurs d'influence. La question sur l'origine familiale étant apparue tard dans le protocole, ses données sont incomplètes.
+Les participants ont évalué 22 photographies représentant **un même individu dans différentes situations**, selon des consignes distinctes. Les femmes évaluaient l'attractivité perçue des photographies, tandis que les hommes estimaient la manière dont celles-ci seraient évaluées par les femmes, et non ce qu'ils appréciaient personnellement. Les participantes ont également répondu à plusieurs questions de profil — lieu de résidence, origine des parents, âge, signe astrologique et type de personnalité dans une relation — afin d'explorer d'éventuels facteurs d'influence.
 
 ### Recrutement et contrôle qualité
 
-Les participants ont été recrutés par le réseau personnel et professionnel de l'équipe, ainsi que par recommandation de participants précédents. Le recrutement par publicité sur les réseaux sociaux ou par système de parrainage assorti d'incitations financières a été écarté : il visait des réponses sérieuses et facilitait les échanges directs avec les participants.
-
-J'ai personnellement animé **plus de 50 passations** auprès des participantes féminines — soit plus de la moitié des 100 participantes — pour répondre à leurs questions, recueillir leurs commentaires et améliorer progressivement le protocole. Cette méthode constitue un **recrutement non probabiliste** : elle privilégie la qualité de la passation, pas la représentativité statistique de l'échantillon.
+Les participants ont été recrutés par le réseau personnel et professionnel de l'équipe, ainsi que par recommandation de participants précédents.
 
 ### Composition géographique de l'échantillon
 
@@ -220,16 +206,6 @@ $$
 où $x_{ij}^{H}$ est la note attribuée par l'homme $i$ à la photographie $j$, $\bar{x}_j^{F}$ la note moyenne attribuée par les femmes à cette photographie et $s_j^{F}$ l'écart-type des évaluations féminines. Un écart inférieur à un écart-type était considéré comme suffisamment proche des évaluations féminines.
 
 Cette mesure donne **32 %** d'évaluations masculines dépassant la marge définie. Il s'agit de 32 % des **évaluations analysées**, et non de 32 % des participants masculins. C'est un **indicateur descriptif de concordance**, pas un test statistique de significativité.
-
-### Comparaison des LLM avec les évaluations humaines
-
-ChatGPT-4 et Grok-3 ont été comparés aux notes moyennes attribuées par le panel de femmes de l'étude. Les écarts observés ont motivé le choix d'une **architecture hybride** :
-
-- les LLM identifient et classifient les caractéristiques visuelles ;
-- les évaluations humaines constituent la base de l'apprentissage statistique ;
-- le modèle Elastic Net estime la contribution de chaque caractéristique.
-
-L'écart historiquement rapporté est d'environ **1,3 point** de surnotation par les LLM étudiés. Cette valeur provient du rapport interne de synthèse du projet : le rapport de l'étude confirme l'existence des écarts entre les LLM et les évaluatrices, mais ne publie pas ce chiffre. Les conclusions portent sur ChatGPT-4 et Grok-3, dans leur état à l'époque de l'étude ; elles ne se généralisent pas aux modèles d'intelligence artificielle actuels.
 
 ---
 
@@ -331,7 +307,11 @@ La particularité de ce projet tient au fait qu'**aucun jeu de données de varia
 
 ### Un processus itératif, en Human-in-the-Loop
 
-La construction des variables n'a pas consisté à définir une liste de questions une seule fois, puis à demander à un LLM d'analyser les photographies. Elle a procédé par **cycles successifs associant intelligence artificielle et expertise humaine** :
+La construction des variables n'a pas consisté à définir une liste de questions une seule fois, puis à demander à un LLM d'analyser les photographies.
+
+Les LLM disponibles à l'époque se révélaient relativement limités dans la découverte autonome de nouvelles variables pertinentes : lorsqu'ils étaient invités à identifier des caractéristiques visuelles susceptibles d'influencer l'attractivité d'une photographie, leurs propositions se concentraient principalement sur des éléments évidents, tels que la tenue vestimentaire ou l'arrière-plan. La découverte de labels plus spécifiques et informatifs reposait donc largement sur mon travail d'observation et d'analyse des photographies.
+
+Elle a procédé par **cycles successifs associant intelligence artificielle et expertise humaine** :
 
 1. **Observation** des photographies et identification des caractéristiques visuelles potentiellement pertinentes ;
 2. **Création** des questions et des listes de labels possibles ;
