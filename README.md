@@ -40,10 +40,7 @@ Le modèle statistique repose sur **19 516 évaluations humaines**, recueillies 
 | iOS | https://apps.apple.com/us/app/magneticai-for-men/id6752293169 |
 | Android | https://play.google.com/store/apps/details?id=com.magneticai.app |
 
-<p align="center">
-  <img src="assets/screenshots/mobile-good-potential.jpg" width="300" alt="Restitution mobile d'un score de 6 sur 10, mention Good Potential">
-  <img src="assets/screenshots/mobile-low-score.png" width="300" alt="Restitution mobile d'un score inférieur à 4 sur 10, mention Low Effectiveness">
-</p>
+<p align="center"><img src="assets/screenshots/mobile-good-potential.jpg" width="300" alt="Restitution mobile d'un score de 6 sur 10, mention Good Potential"></p>
 
 ---
 
