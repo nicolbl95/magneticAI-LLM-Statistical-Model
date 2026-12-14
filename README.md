@@ -40,7 +40,7 @@ Le modèle statistique repose sur **19 516 évaluations humaines**, recueillies 
 | iOS | https://apps.apple.com/us/app/magneticai-for-men/id6752293169 |
 | Android | https://play.google.com/store/apps/details?id=com.magneticai.app |
 
-<img src="assets/banner.png" alt="magneticAI — les quatre étapes du projet : données humaines, labellisation LLM, modélisation Elastic Net, score applicatif" width="100%">
+<p align="center"><img src="assets/screenshots/mobile-good-potential.jpg" width="300" alt="Restitution mobile d'un score de 6 sur 10, mention Good Potential"></p>
 
 ---
 
@@ -66,8 +66,6 @@ Le modèle statistique repose sur **19 516 évaluations humaines**, recueillies 
 ## 1. Présentation du projet
 
 magneticAI est une application d'analyse et de notation des photographies de profil, développée entre 2023 et 2026. J'y ai occupé le rôle de cofondateur et Chief Data Officer, avec la responsabilité de la méthodologie statistique, du système de labellisation et des prompts LLM.
-
-**Périmètre de ce dépôt.** Ce dépôt documente la conception scientifique et technique du projet. Il ne contient ni le code de production de l'application, ni les données individuelles, ni l'intégralité des coefficients du modèle, ni les documents internes. Le script `examples/elastic_net_demo.R` est une démonstration reproductible écrite pour ce dépôt, à partir de données synthétiques : ce n'est pas le code original de l'application.
 
 ### Structure du dépôt
 
@@ -116,21 +114,11 @@ Le projet cherche à déterminer quelles caractéristiques — expression facial
 
 Le modèle mesure l'**attractivité perçue** à partir des évaluations humaines.
 
+<img src="assets/banner.png" alt="magneticAI — les quatre étapes du projet : données humaines, labellisation LLM, modélisation Elastic Net, score applicatif" width="100%">
+
 ### Ce que la note mesure — et ce qu'elle ne mesure pas
 
 La note moyenne attribuée à une photographie constitue une **mesure indirecte des préférences visuelles** : elle agrège des jugements émis par des évaluatrices face à une image. Aucun comportement réel de swipe sur une application de rencontre n'a été mesuré. Le modèle ne prédit donc pas une issue de rencontre ; il modélise un jugement esthétique porté sur une photographie.
-
-### Le constat déclaratif qui a motivé le produit
-
-Chaque évaluatrice a complété, avant la collecte, un **questionnaire de profil** destiné à contextualiser les réponses démographiques des participantes. Trois de ses questions éclairent la problématique du produit.
-
-| Question posée au panel | Réponses |
-|---|---|
-| « De 1 à 10, à quel point les hommes vous semblent-ils capables de choisir les meilleures photographies d'eux-mêmes pour Instagram ou un profil de rencontre ? » | moyenne déclarée **4,3 / 10** |
-| « Sur une application de rencontre, qu'est-ce qui pèse le plus dans votre décision ? » | **39** sur 50 : photos et biographie à parts égales · **10** : les photos seules · **1** : la biographie seule |
-| « Le profil Instagram d'un homme compte-t-il dans votre décision d'engager la conversation ? » | **94 %** le jugent pertinent (24 « compte assurément », 23 « compte modérément », 3 « ne compte pas ») |
-
-Ces résultats soulignent l'importance accordée aux photographies et à la présentation visuelle par les participantes dans le contexte des rencontres en ligne. Ils doivent toutefois être interprétés avec prudence compte tenu de la taille limitée du panel, composé de 50 femmes.
 
 ---
 
@@ -139,6 +127,18 @@ Ces résultats soulignent l'importance accordée aux photographies et à la pré
 L'étude a été réalisée en **2025**, notamment dans le cadre d'une démarche de levée de fonds auprès d'investisseurs américains. L'objectif était de démontrer l'existence du problème auquel magneticAI souhaitait répondre, en étudiant les écarts entre ce que les hommes pensent être attractif sur leurs photographies et les préférences exprimées par les femmes.
 
 Cette étude constitue un travail de recherche distinct de la collecte d'évaluations utilisée ultérieurement pour entraîner le modèle statistique ([section 4](#4-collecte-des-données-et-contrôle-qualité)).
+
+### Le constat déclaratif qui a motivé le produit
+
+Les 50 évaluatrices de la seconde étude ont complété, avant la collecte, un **questionnaire de profil** destiné à contextualiser les réponses démographiques des participantes. Trois de ses questions éclairent la problématique du produit.
+
+| Question posée au panel | Réponses |
+|---|---|
+| « De 1 à 10, à quel point les hommes vous semblent-ils capables de choisir les meilleures photographies d'eux-mêmes pour Instagram ou un profil de rencontre ? » | moyenne déclarée **4,3 / 10** |
+| « Sur une application de rencontre, qu'est-ce qui pèse le plus dans votre décision ? » | **39** sur 50 : photos et biographie à parts égales · **10** : les photos seules · **1** : la biographie seule |
+| « Le profil Instagram d'un homme compte-t-il dans votre décision d'engager la conversation ? » | **94 %** le jugent pertinent (24 « compte assurément », 23 « compte modérément », 3 « ne compte pas ») |
+
+Ces résultats soulignent l'importance accordée aux photographies et à la présentation visuelle par les participantes dans le contexte des rencontres en ligne. Ils doivent toutefois être interprétés avec prudence compte tenu de la taille limitée du panel, composé de 50 femmes.
 
 ### Protocole expérimental
 
